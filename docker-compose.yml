@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  openauth:
+    build: .
+    container_name: openauth_server
+    restart: always
+    ports:
+      - "5070:5070"
+    environment:
+      PORT: 5070
+      DB_PATH: /app/data/openauth.db
+      JWT_SECRET: super_secret_production_key_openauth_2026
+    volumes:
+      - openauth_data:/app/data
+
+volumes:
+  openauth_data:
